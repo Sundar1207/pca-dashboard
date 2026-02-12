@@ -74,61 +74,61 @@ const PCADashboard = () => {
   const avgFrequency = Math.round(pcaData.reduce((sum, d) => sum + d.frequency, 0) / totalCustomers);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-6">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-3 sm:p-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="bg-white rounded-xl shadow-lg p-8 mb-6 border-l-4 border-indigo-600">
-          <div className="flex items-center justify-between mb-4">
+        <div className="bg-white rounded-xl shadow-lg p-4 sm:p-8 mb-4 sm:mb-6 border-l-4 border-indigo-600">
+          <div className="flex items-start sm:items-center justify-between mb-4 flex-col sm:flex-row gap-3">
             <div>
-              <h1 className="text-4xl font-bold text-slate-800 mb-2">
+              <h1 className="text-2xl sm:text-4xl font-bold text-slate-800 mb-2">
                 Customer Purchase Behavior Analysis
               </h1>
-              <p className="text-slate-600 text-lg">Using Principal Component Analysis (PCA)</p>
+              <p className="text-slate-600 text-base sm:text-lg">Using Principal Component Analysis (PCA)</p>
             </div>
-            <Layers className="text-indigo-600" size={48} />
+            <Layers className="text-indigo-600" size={40} />
           </div>
           
-          <div className="grid grid-cols-4 gap-6 mt-6">
-            <div className="bg-gradient-to-br from-indigo-50 to-indigo-100 p-4 rounded-lg border border-indigo-200">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mt-6">
+            <div className="bg-gradient-to-br from-indigo-50 to-indigo-100 p-3 sm:p-4 rounded-lg border border-indigo-200">
               <div className="flex items-center justify-between">
-                <Users className="text-indigo-600" size={24} />
-                <span className="text-2xl font-bold text-indigo-700">{totalCustomers}</span>
+                <Users className="text-indigo-600" size={20} />
+                <span className="text-xl sm:text-2xl font-bold text-indigo-700">{totalCustomers}</span>
               </div>
-              <p className="text-sm text-slate-600 mt-2">Total Customers</p>
+              <p className="text-xs sm:text-sm text-slate-600 mt-2">Total Customers</p>
             </div>
             
-            <div className="bg-gradient-to-br from-green-50 to-green-100 p-4 rounded-lg border border-green-200">
+            <div className="bg-gradient-to-br from-green-50 to-green-100 p-3 sm:p-4 rounded-lg border border-green-200">
               <div className="flex items-center justify-between">
-                <DollarSign className="text-green-600" size={24} />
-                <span className="text-2xl font-bold text-green-700">${avgMonetary}</span>
+                <DollarSign className="text-green-600" size={20} />
+                <span className="text-xl sm:text-2xl font-bold text-green-700">${avgMonetary}</span>
               </div>
-              <p className="text-sm text-slate-600 mt-2">Avg Monetary Value</p>
+              <p className="text-xs sm:text-sm text-slate-600 mt-2">Avg Monetary Value</p>
             </div>
             
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-lg border border-blue-200">
+            <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-3 sm:p-4 rounded-lg border border-blue-200">
               <div className="flex items-center justify-between">
-                <ShoppingCart className="text-blue-600" size={24} />
-                <span className="text-2xl font-bold text-blue-700">{avgFrequency}</span>
+                <ShoppingCart className="text-blue-600" size={20} />
+                <span className="text-xl sm:text-2xl font-bold text-blue-700">{avgFrequency}</span>
               </div>
-              <p className="text-sm text-slate-600 mt-2">Avg Frequency</p>
+              <p className="text-xs sm:text-sm text-slate-600 mt-2">Avg Frequency</p>
             </div>
             
-            <div className="bg-gradient-to-br from-purple-50 to-purple-100 p-4 rounded-lg border border-purple-200">
+            <div className="bg-gradient-to-br from-purple-50 to-purple-100 p-3 sm:p-4 rounded-lg border border-purple-200">
               <div className="flex items-center justify-between">
-                <Target className="text-purple-600" size={24} />
-                <span className="text-2xl font-bold text-purple-700">71%</span>
+                <Target className="text-purple-600" size={20} />
+                <span className="text-xl sm:text-2xl font-bold text-purple-700">71%</span>
               </div>
-              <p className="text-sm text-slate-600 mt-2">Variance Explained</p>
+              <p className="text-xs sm:text-sm text-slate-600 mt-2">Variance Explained</p>
             </div>
           </div>
         </div>
 
         {/* View Selector */}
-        <div className="bg-white rounded-xl shadow-md p-4 mb-6">
-          <div className="flex gap-4">
+        <div className="bg-white rounded-xl shadow-md p-3 sm:p-4 mb-4 sm:mb-6">
+          <div className="flex gap-2 sm:gap-4 overflow-x-auto">
             <button
               onClick={() => setSelectedView('overview')}
-              className={`px-6 py-2 rounded-lg font-semibold transition-all ${
+              className={`px-4 sm:px-6 py-2 rounded-lg font-semibold transition-all whitespace-nowrap text-sm sm:text-base ${
                 selectedView === 'overview'
                   ? 'bg-indigo-600 text-white shadow-md'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -138,7 +138,7 @@ const PCADashboard = () => {
             </button>
             <button
               onClick={() => setSelectedView('components')}
-              className={`px-6 py-2 rounded-lg font-semibold transition-all ${
+              className={`px-4 sm:px-6 py-2 rounded-lg font-semibold transition-all whitespace-nowrap text-sm sm:text-base ${
                 selectedView === 'components'
                   ? 'bg-indigo-600 text-white shadow-md'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -148,7 +148,7 @@ const PCADashboard = () => {
             </button>
             <button
               onClick={() => setSelectedView('clusters')}
-              className={`px-6 py-2 rounded-lg font-semibold transition-all ${
+              className={`px-4 sm:px-6 py-2 rounded-lg font-semibold transition-all whitespace-nowrap text-sm sm:text-base ${
                 selectedView === 'clusters'
                   ? 'bg-indigo-600 text-white shadow-md'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -160,16 +160,16 @@ const PCADashboard = () => {
         </div>
 
         {selectedView === 'overview' && (
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
             {/* PCA Scatter Plot */}
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-xl font-bold text-slate-800 mb-4">PCA Biplot (PC1 vs PC2)</h3>
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-800 mb-4">PCA Biplot (PC1 vs PC2)</h3>
               <div className="mb-4">
                 <label className="text-sm font-semibold text-slate-600 mb-2 block">Filter by Cluster:</label>
                 <select
                   value={selectedCluster}
                   onChange={(e) => setSelectedCluster(e.target.value)}
-                  className="w-full p-2 border border-slate-300 rounded-lg"
+                  className="w-full p-2 border border-slate-300 rounded-lg text-sm sm:text-base"
                 >
                   <option value="all">All Clusters</option>
                   <option value="High Value">High Value</option>
@@ -179,21 +179,23 @@ const PCADashboard = () => {
                 </select>
               </div>
               <ResponsiveContainer width="100%" height={300}>
-                <ScatterChart margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
+                <ScatterChart margin={{ top: 20, right: 10, bottom: 20, left: 10 }}>
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis 
                     type="number" 
                     dataKey="pc1" 
                     name="PC1 (Purchase Value)" 
                     domain={[-4, 4]}
-                    label={{ value: 'PC1 - Purchase Value & Frequency', position: 'bottom' }}
+                    label={{ value: 'PC1', position: 'bottom', style: { fontSize: '12px' } }}
+                    tick={{ fontSize: 10 }}
                   />
                   <YAxis 
                     type="number" 
                     dataKey="pc2" 
                     name="PC2 (Engagement)" 
                     domain={[-3, 3]}
-                    label={{ value: 'PC2 - Engagement & Recency', angle: -90, position: 'left' }}
+                    label={{ value: 'PC2', angle: -90, position: 'left', style: { fontSize: '12px' } }}
+                    tick={{ fontSize: 10 }}
                   />
                   <Tooltip 
                     cursor={{ strokeDasharray: '3 3' }}
@@ -201,12 +203,12 @@ const PCADashboard = () => {
                       if (active && payload && payload.length) {
                         const data = payload[0].payload;
                         return (
-                          <div className="bg-white p-3 border border-slate-300 rounded-lg shadow-lg">
+                          <div className="bg-white p-2 sm:p-3 border border-slate-300 rounded-lg shadow-lg text-xs sm:text-sm">
                             <p className="font-semibold text-slate-800">{data.cluster}</p>
-                            <p className="text-sm text-slate-600">PC1: {data.pc1.toFixed(2)}</p>
-                            <p className="text-sm text-slate-600">PC2: {data.pc2.toFixed(2)}</p>
-                            <p className="text-sm text-slate-600">Monetary: ${data.monetary}</p>
-                            <p className="text-sm text-slate-600">Frequency: {data.frequency}</p>
+                            <p className="text-slate-600">PC1: {data.pc1.toFixed(2)}</p>
+                            <p className="text-slate-600">PC2: {data.pc2.toFixed(2)}</p>
+                            <p className="text-slate-600">Monetary: ${data.monetary}</p>
+                            <p className="text-slate-600">Frequency: {data.frequency}</p>
                           </div>
                         );
                       }
@@ -223,28 +225,29 @@ const PCADashboard = () => {
             </div>
 
             {/* Variance Explained */}
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-xl font-bold text-slate-800 mb-4">Explained Variance by Component</h3>
-              <ResponsiveContainer width="100%" height={380}>
-                <BarChart data={varianceData} margin={{ top: 20, right: 30, left: 20, bottom: 60 }}>
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-800 mb-4">Explained Variance by Component</h3>
+              <ResponsiveContainer width="100%" height={300}>
+                <BarChart data={varianceData} margin={{ top: 20, right: 10, left: 10, bottom: 60 }}>
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis 
                     dataKey="component" 
                     angle={-45}
                     textAnchor="end"
                     height={80}
+                    tick={{ fontSize: 10 }}
                   />
-                  <YAxis label={{ value: 'Variance (%)', angle: -90, position: 'insideLeft' }} />
+                  <YAxis label={{ value: 'Variance (%)', angle: -90, position: 'insideLeft', style: { fontSize: '12px' } }} tick={{ fontSize: 10 }} />
                   <Tooltip 
                     content={({ active, payload }) => {
                       if (active && payload && payload.length) {
                         const data = payload[0].payload;
                         return (
-                          <div className="bg-white p-3 border border-slate-300 rounded-lg shadow-lg">
+                          <div className="bg-white p-2 sm:p-3 border border-slate-300 rounded-lg shadow-lg text-xs sm:text-sm">
                             <p className="font-semibold text-slate-800">{data.component}</p>
-                            <p className="text-sm text-slate-600">{data.label}</p>
-                            <p className="text-sm text-indigo-600">Variance: {data.variance}%</p>
-                            <p className="text-sm text-green-600">Cumulative: {data.cumulative}%</p>
+                            <p className="text-slate-600">{data.label}</p>
+                            <p className="text-indigo-600">Variance: {data.variance}%</p>
+                            <p className="text-green-600">Cumulative: {data.cumulative}%</p>
                           </div>
                         );
                       }
@@ -258,13 +261,13 @@ const PCADashboard = () => {
             </div>
 
             {/* Cluster Distribution */}
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-xl font-bold text-slate-800 mb-4">Customer Segments Distribution</h3>
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-800 mb-4">Customer Segments Distribution</h3>
               <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={clusterStats} margin={{ top: 20, right: 30, left: 20, bottom: 20 }}>
+                <BarChart data={clusterStats} margin={{ top: 20, right: 10, left: 10, bottom: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="cluster" />
-                  <YAxis />
+                  <XAxis dataKey="cluster" tick={{ fontSize: 10 }} angle={-15} textAnchor="end" height={60} />
+                  <YAxis tick={{ fontSize: 10 }} />
                   <Tooltip />
                   <Bar dataKey="customers" fill="#8b5cf6" radius={[8, 8, 0, 0]}>
                     {clusterStats.map((entry, index) => (
@@ -276,13 +279,13 @@ const PCADashboard = () => {
             </div>
 
             {/* Average Metrics by Cluster */}
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-xl font-bold text-slate-800 mb-4">Average Monetary Value by Segment</h3>
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-800 mb-4">Average Monetary Value by Segment</h3>
               <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={clusterStats} layout="vertical" margin={{ top: 20, right: 30, left: 100, bottom: 20 }}>
+                <BarChart data={clusterStats} layout="vertical" margin={{ top: 20, right: 10, left: 80, bottom: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis type="number" />
-                  <YAxis type="category" dataKey="cluster" />
+                  <XAxis type="number" tick={{ fontSize: 10 }} />
+                  <YAxis type="category" dataKey="cluster" tick={{ fontSize: 10 }} width={70} />
                   <Tooltip />
                   <Bar dataKey="avgMonetary" radius={[0, 8, 8, 0]}>
                     {clusterStats.map((entry, index) => (
@@ -296,27 +299,27 @@ const PCADashboard = () => {
         )}
 
         {selectedView === 'components' && (
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
             {/* Feature Loadings Heatmap */}
-            <div className="bg-white rounded-xl shadow-lg p-6 col-span-2">
-              <h3 className="text-xl font-bold text-slate-800 mb-4">Feature Loadings on Principal Components</h3>
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 lg:col-span-2">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-800 mb-4">Feature Loadings on Principal Components</h3>
               <div className="overflow-x-auto">
-                <table className="w-full">
+                <table className="w-full min-w-[500px]">
                   <thead>
                     <tr className="bg-slate-100">
-                      <th className="p-3 text-left font-semibold text-slate-700">Feature</th>
-                      <th className="p-3 text-center font-semibold text-slate-700">PC1 (42.3%)</th>
-                      <th className="p-3 text-center font-semibold text-slate-700">PC2 (28.7%)</th>
-                      <th className="p-3 text-center font-semibold text-slate-700">PC3 (15.2%)</th>
+                      <th className="p-2 sm:p-3 text-left font-semibold text-slate-700 text-xs sm:text-sm">Feature</th>
+                      <th className="p-2 sm:p-3 text-center font-semibold text-slate-700 text-xs sm:text-sm">PC1 (42.3%)</th>
+                      <th className="p-2 sm:p-3 text-center font-semibold text-slate-700 text-xs sm:text-sm">PC2 (28.7%)</th>
+                      <th className="p-2 sm:p-3 text-center font-semibold text-slate-700 text-xs sm:text-sm">PC3 (15.2%)</th>
                     </tr>
                   </thead>
                   <tbody>
                     {featureLoadings.map((row, idx) => (
                       <tr key={idx} className="border-b border-slate-200">
-                        <td className="p-3 font-medium text-slate-700">{row.feature}</td>
-                        <td className="p-3 text-center">
+                        <td className="p-2 sm:p-3 font-medium text-slate-700 text-xs sm:text-sm">{row.feature}</td>
+                        <td className="p-2 sm:p-3 text-center">
                           <div 
-                            className="inline-block px-3 py-1 rounded"
+                            className="inline-block px-2 sm:px-3 py-1 rounded text-xs sm:text-sm"
                             style={{
                               backgroundColor: `rgba(99, 102, 241, ${Math.abs(row.pc1)})`,
                               color: Math.abs(row.pc1) > 0.5 ? 'white' : 'black'
@@ -325,9 +328,9 @@ const PCADashboard = () => {
                             {row.pc1.toFixed(2)}
                           </div>
                         </td>
-                        <td className="p-3 text-center">
+                        <td className="p-2 sm:p-3 text-center">
                           <div 
-                            className="inline-block px-3 py-1 rounded"
+                            className="inline-block px-2 sm:px-3 py-1 rounded text-xs sm:text-sm"
                             style={{
                               backgroundColor: `rgba(16, 185, 129, ${Math.abs(row.pc2)})`,
                               color: Math.abs(row.pc2) > 0.5 ? 'white' : 'black'
@@ -336,9 +339,9 @@ const PCADashboard = () => {
                             {row.pc2.toFixed(2)}
                           </div>
                         </td>
-                        <td className="p-3 text-center">
+                        <td className="p-2 sm:p-3 text-center">
                           <div 
-                            className="inline-block px-3 py-1 rounded"
+                            className="inline-block px-2 sm:px-3 py-1 rounded text-xs sm:text-sm"
                             style={{
                               backgroundColor: `rgba(245, 158, 11, ${Math.abs(row.pc3)})`,
                               color: Math.abs(row.pc3) > 0.5 ? 'white' : 'black'
@@ -355,66 +358,66 @@ const PCADashboard = () => {
             </div>
 
             {/* Component Interpretation */}
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-xl font-bold text-slate-800 mb-4">Component 1: Purchase Value</h3>
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-800 mb-4">Component 1: Purchase Value</h3>
               <div className="space-y-4">
-                <div className="p-4 bg-indigo-50 rounded-lg border border-indigo-200">
-                  <h4 className="font-semibold text-indigo-900 mb-2">Key Drivers:</h4>
-                  <ul className="space-y-1 text-sm text-slate-700">
+                <div className="p-3 sm:p-4 bg-indigo-50 rounded-lg border border-indigo-200">
+                  <h4 className="font-semibold text-indigo-900 mb-2 text-sm sm:text-base">Key Drivers:</h4>
+                  <ul className="space-y-1 text-xs sm:text-sm text-slate-700">
                     <li>• <strong>Monetary Value</strong> (0.89) - Highest loading</li>
                     <li>• <strong>Purchase Frequency</strong> (0.85) - Very strong</li>
                     <li>• <strong>Average Order Value</strong> (0.78) - Strong</li>
                   </ul>
                 </div>
-                <div className="p-4 bg-slate-50 rounded-lg">
-                  <h4 className="font-semibold text-slate-900 mb-2">Interpretation:</h4>
-                  <p className="text-sm text-slate-700">
+                <div className="p-3 sm:p-4 bg-slate-50 rounded-lg">
+                  <h4 className="font-semibold text-slate-900 mb-2 text-sm sm:text-base">Interpretation:</h4>
+                  <p className="text-xs sm:text-sm text-slate-700">
                     This component represents overall customer spending power and purchase activity. 
                     High PC1 scores indicate high-value, frequent purchasers.
                   </p>
                 </div>
-                <div className="p-4 bg-green-50 rounded-lg border border-green-200">
-                  <h4 className="font-semibold text-green-900 mb-2">Variance Explained:</h4>
-                  <p className="text-2xl font-bold text-green-700">42.3%</p>
+                <div className="p-3 sm:p-4 bg-green-50 rounded-lg border border-green-200">
+                  <h4 className="font-semibold text-green-900 mb-2 text-sm sm:text-base">Variance Explained:</h4>
+                  <p className="text-xl sm:text-2xl font-bold text-green-700">42.3%</p>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-xl font-bold text-slate-800 mb-4">Component 2: Engagement</h3>
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-800 mb-4">Component 2: Engagement</h3>
               <div className="space-y-4">
-                <div className="p-4 bg-green-50 rounded-lg border border-green-200">
-                  <h4 className="font-semibold text-green-900 mb-2">Key Drivers:</h4>
-                  <ul className="space-y-1 text-sm text-slate-700">
+                <div className="p-3 sm:p-4 bg-green-50 rounded-lg border border-green-200">
+                  <h4 className="font-semibold text-green-900 mb-2 text-sm sm:text-base">Key Drivers:</h4>
+                  <ul className="space-y-1 text-xs sm:text-sm text-slate-700">
                     <li>• <strong>Recency</strong> (0.91) - Dominant factor</li>
                     <li>• <strong>Customer Tenure</strong> (0.35) - Moderate</li>
                     <li>• <strong>Purchase Frequency</strong> (0.22) - Minor</li>
                   </ul>
                 </div>
-                <div className="p-4 bg-slate-50 rounded-lg">
-                  <h4 className="font-semibold text-slate-900 mb-2">Interpretation:</h4>
-                  <p className="text-sm text-slate-700">
+                <div className="p-3 sm:p-4 bg-slate-50 rounded-lg">
+                  <h4 className="font-semibold text-slate-900 mb-2 text-sm sm:text-base">Interpretation:</h4>
+                  <p className="text-xs sm:text-sm text-slate-700">
                     This component captures customer engagement and activity level. 
                     High PC2 indicates recently active and engaged customers.
                   </p>
                 </div>
-                <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
-                  <h4 className="font-semibold text-blue-900 mb-2">Variance Explained:</h4>
-                  <p className="text-2xl font-bold text-blue-700">28.7%</p>
+                <div className="p-3 sm:p-4 bg-blue-50 rounded-lg border border-blue-200">
+                  <h4 className="font-semibold text-blue-900 mb-2 text-sm sm:text-base">Variance Explained:</h4>
+                  <p className="text-xl sm:text-2xl font-bold text-blue-700">28.7%</p>
                 </div>
               </div>
             </div>
 
             {/* Scree Plot */}
-            <div className="bg-white rounded-xl shadow-lg p-6 col-span-2">
-              <h3 className="text-xl font-bold text-slate-800 mb-4">Scree Plot - Component Selection</h3>
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 lg:col-span-2">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-800 mb-4">Scree Plot - Component Selection</h3>
               <ResponsiveContainer width="100%" height={300}>
-                <LineChart data={varianceData} margin={{ top: 20, right: 30, left: 20, bottom: 20 }}>
+                <LineChart data={varianceData} margin={{ top: 20, right: 10, left: 10, bottom: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="component" />
-                  <YAxis label={{ value: 'Variance (%)', angle: -90, position: 'insideLeft' }} />
+                  <XAxis dataKey="component" tick={{ fontSize: 10 }} />
+                  <YAxis label={{ value: 'Variance (%)', angle: -90, position: 'insideLeft', style: { fontSize: '12px' } }} tick={{ fontSize: 10 }} />
                   <Tooltip />
-                  <Legend />
+                  <Legend wrapperStyle={{ fontSize: '12px' }} />
                   <Line 
                     type="monotone" 
                     dataKey="variance" 
@@ -434,8 +437,8 @@ const PCADashboard = () => {
                   />
                 </LineChart>
               </ResponsiveContainer>
-              <div className="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-lg">
-                <p className="text-sm text-slate-700">
+              <div className="mt-4 p-3 sm:p-4 bg-amber-50 border border-amber-200 rounded-lg">
+                <p className="text-xs sm:text-sm text-slate-700">
                   <strong>Note:</strong> The first two principal components explain 71% of the total variance, 
                   making them sufficient for effective dimensionality reduction and visualization.
                 </p>
@@ -445,39 +448,39 @@ const PCADashboard = () => {
         )}
 
         {selectedView === 'clusters' && (
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
             {/* Cluster Comparison Table */}
-            <div className="bg-white rounded-xl shadow-lg p-6 col-span-2">
-              <h3 className="text-xl font-bold text-slate-800 mb-4">Cluster Characteristics Comparison</h3>
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 lg:col-span-2">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-800 mb-4">Cluster Characteristics Comparison</h3>
               <div className="overflow-x-auto">
-                <table className="w-full">
+                <table className="w-full min-w-[700px]">
                   <thead>
                     <tr className="bg-slate-100">
-                      <th className="p-3 text-left font-semibold text-slate-700">Segment</th>
-                      <th className="p-3 text-center font-semibold text-slate-700">Customers</th>
-                      <th className="p-3 text-center font-semibold text-slate-700">Avg Monetary</th>
-                      <th className="p-3 text-center font-semibold text-slate-700">Avg Frequency</th>
-                      <th className="p-3 text-center font-semibold text-slate-700">Avg Recency (days)</th>
-                      <th className="p-3 text-left font-semibold text-slate-700">Strategy</th>
+                      <th className="p-2 sm:p-3 text-left font-semibold text-slate-700 text-xs sm:text-sm">Segment</th>
+                      <th className="p-2 sm:p-3 text-center font-semibold text-slate-700 text-xs sm:text-sm">Customers</th>
+                      <th className="p-2 sm:p-3 text-center font-semibold text-slate-700 text-xs sm:text-sm">Avg Monetary</th>
+                      <th className="p-2 sm:p-3 text-center font-semibold text-slate-700 text-xs sm:text-sm">Avg Frequency</th>
+                      <th className="p-2 sm:p-3 text-center font-semibold text-slate-700 text-xs sm:text-sm">Avg Recency (days)</th>
+                      <th className="p-2 sm:p-3 text-left font-semibold text-slate-700 text-xs sm:text-sm">Strategy</th>
                     </tr>
                   </thead>
                   <tbody>
                     {clusterStats.map((cluster, idx) => (
                       <tr key={idx} className="border-b border-slate-200">
-                        <td className="p-3">
+                        <td className="p-2 sm:p-3">
                           <div className="flex items-center gap-2">
                             <div 
-                              className="w-4 h-4 rounded-full"
+                              className="w-3 h-3 sm:w-4 sm:h-4 rounded-full flex-shrink-0"
                               style={{ backgroundColor: cluster.color }}
                             />
-                            <span className="font-semibold text-slate-800">{cluster.cluster}</span>
+                            <span className="font-semibold text-slate-800 text-xs sm:text-sm">{cluster.cluster}</span>
                           </div>
                         </td>
-                        <td className="p-3 text-center font-medium">{cluster.customers}</td>
-                        <td className="p-3 text-center font-medium text-green-600">${cluster.avgMonetary}</td>
-                        <td className="p-3 text-center font-medium text-blue-600">{cluster.avgFrequency}</td>
-                        <td className="p-3 text-center font-medium text-purple-600">{cluster.avgRecency.toFixed(1)}</td>
-                        <td className="p-3 text-sm text-slate-600">
+                        <td className="p-2 sm:p-3 text-center font-medium text-xs sm:text-sm">{cluster.customers}</td>
+                        <td className="p-2 sm:p-3 text-center font-medium text-green-600 text-xs sm:text-sm">${cluster.avgMonetary}</td>
+                        <td className="p-2 sm:p-3 text-center font-medium text-blue-600 text-xs sm:text-sm">{cluster.avgFrequency}</td>
+                        <td className="p-2 sm:p-3 text-center font-medium text-purple-600 text-xs sm:text-sm">{cluster.avgRecency.toFixed(1)}</td>
+                        <td className="p-2 sm:p-3 text-xs sm:text-sm text-slate-600">
                           {cluster.cluster === 'High Value' && 'VIP treatment, loyalty rewards'}
                           {cluster.cluster === 'Growing' && 'Nurture with personalized offers'}
                           {cluster.cluster === 'Occasional' && 'Re-engagement campaigns'}
@@ -491,9 +494,9 @@ const PCADashboard = () => {
             </div>
 
             {/* Radar Chart for Cluster Profiles */}
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-xl font-bold text-slate-800 mb-4">High Value Segment Profile</h3>
-              <ResponsiveContainer width="100%" height={350}>
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-800 mb-4">High Value Segment Profile</h3>
+              <ResponsiveContainer width="100%" height={300}>
                 <RadarChart data={[
                   { metric: 'Monetary', value: 95, fullMark: 100 },
                   { metric: 'Frequency', value: 90, fullMark: 100 },
@@ -502,17 +505,17 @@ const PCADashboard = () => {
                   { metric: 'Loyalty', value: 88, fullMark: 100 },
                 ]}>
                   <PolarGrid />
-                  <PolarAngleAxis dataKey="metric" />
-                  <PolarRadiusAxis angle={90} domain={[0, 100]} />
+                  <PolarAngleAxis dataKey="metric" tick={{ fontSize: 10 }} />
+                  <PolarRadiusAxis angle={90} domain={[0, 100]} tick={{ fontSize: 10 }} />
                   <Radar name="High Value" dataKey="value" stroke="#10b981" fill="#10b981" fillOpacity={0.6} />
                   <Tooltip />
                 </RadarChart>
               </ResponsiveContainer>
             </div>
 
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-xl font-bold text-slate-800 mb-4">At Risk Segment Profile</h3>
-              <ResponsiveContainer width="100%" height={350}>
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-800 mb-4">At Risk Segment Profile</h3>
+              <ResponsiveContainer width="100%" height={300}>
                 <RadarChart data={[
                   { metric: 'Monetary', value: 25, fullMark: 100 },
                   { metric: 'Frequency', value: 20, fullMark: 100 },
@@ -521,8 +524,8 @@ const PCADashboard = () => {
                   { metric: 'Loyalty', value: 22, fullMark: 100 },
                 ]}>
                   <PolarGrid />
-                  <PolarAngleAxis dataKey="metric" />
-                  <PolarRadiusAxis angle={90} domain={[0, 100]} />
+                  <PolarAngleAxis dataKey="metric" tick={{ fontSize: 10 }} />
+                  <PolarRadiusAxis angle={90} domain={[0, 100]} tick={{ fontSize: 10 }} />
                   <Radar name="At Risk" dataKey="value" stroke="#ef4444" fill="#ef4444" fillOpacity={0.6} />
                   <Tooltip />
                 </RadarChart>
@@ -530,15 +533,15 @@ const PCADashboard = () => {
             </div>
 
             {/* Action Recommendations */}
-            <div className="bg-white rounded-xl shadow-lg p-6 col-span-2">
-              <h3 className="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
-                <TrendingUp className="text-indigo-600" />
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 lg:col-span-2">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <TrendingUp className="text-indigo-600" size={20} />
                 Actionable Insights & Recommendations
               </h3>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 bg-green-50 border-l-4 border-green-500 rounded">
-                  <h4 className="font-bold text-green-900 mb-2">High Value Customers (25%)</h4>
-                  <ul className="text-sm text-slate-700 space-y-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                <div className="p-3 sm:p-4 bg-green-50 border-l-4 border-green-500 rounded">
+                  <h4 className="font-bold text-green-900 mb-2 text-sm sm:text-base">High Value Customers (25%)</h4>
+                  <ul className="text-xs sm:text-sm text-slate-700 space-y-1">
                     <li>✓ Implement VIP loyalty program</li>
                     <li>✓ Personalized concierge service</li>
                     <li>✓ Early access to new products</li>
@@ -546,9 +549,9 @@ const PCADashboard = () => {
                   </ul>
                 </div>
 
-                <div className="p-4 bg-blue-50 border-l-4 border-blue-500 rounded">
-                  <h4 className="font-bold text-blue-900 mb-2">Growing Customers (25%)</h4>
-                  <ul className="text-sm text-slate-700 space-y-1">
+                <div className="p-3 sm:p-4 bg-blue-50 border-l-4 border-blue-500 rounded">
+                  <h4 className="font-bold text-blue-900 mb-2 text-sm sm:text-base">Growing Customers (25%)</h4>
+                  <ul className="text-xs sm:text-sm text-slate-700 space-y-1">
                     <li>✓ Targeted upsell campaigns</li>
                     <li>✓ Product recommendations</li>
                     <li>✓ Educational content marketing</li>
@@ -556,9 +559,9 @@ const PCADashboard = () => {
                   </ul>
                 </div>
 
-                <div className="p-4 bg-amber-50 border-l-4 border-amber-500 rounded">
-                  <h4 className="font-bold text-amber-900 mb-2">Occasional Customers (20%)</h4>
-                  <ul className="text-sm text-slate-700 space-y-1">
+                <div className="p-3 sm:p-4 bg-amber-50 border-l-4 border-amber-500 rounded">
+                  <h4 className="font-bold text-amber-900 mb-2 text-sm sm:text-base">Occasional Customers (20%)</h4>
+                  <ul className="text-xs sm:text-sm text-slate-700 space-y-1">
                     <li>✓ Re-engagement email campaigns</li>
                     <li>✓ Special discount offers</li>
                     <li>✓ Product trial programs</li>
@@ -566,9 +569,9 @@ const PCADashboard = () => {
                   </ul>
                 </div>
 
-                <div className="p-4 bg-red-50 border-l-4 border-red-500 rounded">
-                  <h4 className="font-bold text-red-900 mb-2">At Risk Customers (30%)</h4>
-                  <ul className="text-sm text-slate-700 space-y-1">
+                <div className="p-3 sm:p-4 bg-red-50 border-l-4 border-red-500 rounded">
+                  <h4 className="font-bold text-red-900 mb-2 text-sm sm:text-base">At Risk Customers (30%)</h4>
+                  <ul className="text-xs sm:text-sm text-slate-700 space-y-1">
                     <li>✓ Win-back campaigns</li>
                     <li>✓ Personalized outreach</li>
                     <li>✓ Understanding pain points</li>
@@ -581,7 +584,7 @@ const PCADashboard = () => {
         )}
 
         {/* Footer */}
-        <div className="mt-6 bg-white rounded-xl shadow-md p-4 text-center text-sm text-slate-600">
+        <div className="mt-4 sm:mt-6 bg-white rounded-xl shadow-md p-3 sm:p-4 text-center text-xs sm:text-sm text-slate-600">
           <p>
             <strong>Methodology:</strong> PCA reduces customer behavioral data dimensions while preserving 71% variance. 
             K-means clustering on principal components identifies distinct customer segments for targeted strategies.
